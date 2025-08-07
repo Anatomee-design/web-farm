@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgroMarket360 - Sell Your Crop</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgroMarket360 - Marketplace</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <h1>AgroMarket360</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="marketplace.html" class="active">Marketplace</a></li>
+        <li><a href="sell.html">Sell Your Crop</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">🌾 Marketplace Listings</h2>
+
+    <form class="search-form" onsubmit="event.preventDefault(); filterListings();">
+      <label for="search-crop">Crop</label>
+      <input type="text" id="search-crop" placeholder="e.g., Maize" />
+
+      <label for="search-state">State</label>
+      <select id="search-state">
+        <option value="">All States</option>
+        <option>Benue</option>
+        <option>Kogi</option>
+        <option>Kwara</option>
+        <option>Niger</option>
+        <option>Nasarawa</option>
+        <option>Plateau</option>
+        <option>FCT</option>
+      </select>
+
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="grid" id="listing-grid">
+      <div class="card" data-crop="maize" data-state="benue">
+        <h3>Maize</h3>
+        <p class="price">₦400 / 100kg bag</p>
+        <p>Seller: John, Makurdi</p>
+        <p>Contact: 0803 123 9876</p>
+      </div>
+      <div class="card" data-crop="yam" data-state="kogi">
+        <h3>Yam</h3>
+        <p class="price">₦1500 / tuber</p>
+        <p>Seller: Grace, Lokoja</p>
+        <p>Contact: 0804 765 4321</p>
+      </div>
+      <div class="card" data-crop="rice" data-state="plateau">
+        <h3>Local Rice</h3>
+        <p class="price">₦700 / mudu</p>
+        <p>Seller: Ahmed, Jos</p>
+        <p>Contact: 0803 555 2244</p>
+      </div>
+      <div class="card" data-crop="cassava" data-state="nasarawa">
+        <h3>Cassava</h3>
+        <p class="price">₦300 / tuber</p>
+        <p>Seller: Mary, Lafia</p>
+        <p>Contact: 0803 333 8899</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 AgroMarket360 | Connecting Farmers, Buyers &amp; Markets | <a href="privacy.html">Privacy Policy</a>
+  </footer>
+
+  <script>
+    function filterListings() {
+      const cropInput = document.getElementById("search-crop").value.trim().toLowerCase();
+      const stateInput = document.getElementById("search-state").value.toLowerCase();
+
+      const listings = document.querySelectorAll("#listing-grid .card");
+
+      listings.forEach((card) => {
+        const crop = card.getAttribute("data-crop").toLowerCase();
+        const state = card.getAttribute("data-state").toLowerCase();
+
+        const cropMatch = crop.includes(cropInput) || cropInput === "";
+        const stateMatch = state === stateInput || stateInput === "";
+
+        if (cropMatch && stateMatch) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
+
+    <nav>
+      <h1>AgroMarket360</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="marketplace.html">Marketplace</a></li>
+        <li><a href="sell.html" class="active">Sell Your Crop</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <form
+      class="submit-form"
+      action="#"
+      method="POST"
+      onsubmit="event.preventDefault(); alert('Thank you for submitting your crop!'); this.reset();"
+    >
+      <h2 class="section-title">📤 Sell Your Crop</h2>
+
+      <label for="crop-name">Crop Name</label>
+      <input
+        type="text"
+        id="crop-name"
+        name="crop-name"
+        placeholder="e.g., Maize"
+        required
+      />
+
+      <label for="price">Price (₦)</label>
+      <input
+        type="number"
+        id="price"
+        name="price"
+        placeholder="e.g., 400"
+        required
+      />
+
+      <label for="quantity">Quantity</label>
+      <input
+        type="text"
+        id="quantity"
+        name="quantity"
+        placeholder="e.g., 100kg bag"
+        required
+      />
+
+      <label for="seller-name">Seller Name</label>
+      <input
+        type="text"
+        id="seller-name"
+        name="seller-name"
+        placeholder="Your name"
+        required
+      />
+
+      <label for="location">Location (Town, State)</label>
+      <input
+        type="text"
+        id="location"
+        name="location"
+        placeholder="e.g., Jos, Plateau State"
+        required
+      />
+
+      <label for="contact">Contact Number</label>
+      <input
+        type="tel"
+        id="contact"
+        name="contact"
+        placeholder="e.g., 0803 123 4567"
+        required
+      />
+
+      <button type="submit">Submit Listing</button>
+    </form>
+  </main>
+
+  <footer>
+    &copy; 2025 AgroMarket360 | Connecting Farmers, Buyers &amp; Markets | <a href="privacy.html">Privacy Policy</a>
+  </footer>
+</body>
+</html>
